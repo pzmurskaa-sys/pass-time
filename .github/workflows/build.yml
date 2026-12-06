@@ -5,7 +5,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o PassTime_v2.zip -d src
+      - run: unzip -o PassTime_v3.zip -d src
+      - name: Download game font (League Gothic)
+        run: |
+          cd src/app/src/main/assets
+          for url in \
+            "https://cdn.jsdelivr.net/fontsource/fonts/league-gothic@latest/latin-400-normal.ttf" \
+            "https://raw.githubusercontent.com/google/fonts/main/ofl/leaguegothic/LeagueGothic%5Bwdth%5D.ttf"
+          do
+            curl -fL -g -o title.ttf "$url" && break
+          done
+          test -s title.ttf
+          cp title.ttf thin.ttf
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -16,5 +27,5 @@ jobs:
       - run: gradle -p src assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: PassTime-v2-apk
+          name: PassTime-v3-apk
           path: src/app/build/outputs/apk/debug/app-debug.apk
